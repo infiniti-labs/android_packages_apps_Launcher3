@@ -42,7 +42,7 @@ import com.android.quickstep.split.SplitSelectStateController;
 /**
  * Interface to be implemented by the parent view of RecentsView
  */
-public interface RecentsViewContainer extends ActivityContext, RecentsViewContainerInteractor {
+public interface RecentsViewContainer extends ActivityContext {
 
     /** Returns whether app bubbles are supported on this recents surface. */
     default boolean areAppBubblesSupported() {
@@ -77,6 +77,13 @@ public interface RecentsViewContainer extends ActivityContext, RecentsViewContai
      * Returns the Overview Panel as a View
      */
     <T extends View> T getOverviewPanel();
+
+
+    /**
+     * Sets or clears the taskbar interactor callback on the container.
+     */
+    @AnyThread
+    void setTaskbarInteractor(@Nullable TaskbarInteractor taskbarInteractor);
 
     @AnyThread
     default RecentsViewInteractor getRecentsViewInteractor(
@@ -171,7 +178,6 @@ public interface RecentsViewContainer extends ActivityContext, RecentsViewContai
      * Checks container to see if we can start home transition safely
      */
     boolean canStartHomeSafely();
-
 
     /**
      * Enter staged split directly from the current running app.
