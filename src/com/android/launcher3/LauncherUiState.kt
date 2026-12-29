@@ -30,7 +30,6 @@ class LauncherUiState {
 
     @Volatile var launcherState: LauncherState = LauncherState.NORMAL
     @Volatile var isOverlayShown = false
-    @Volatile var taskbarAlignmentChannelAlpha = 0f
     @Volatile var hideHomescreenBehindDrawer = false
     @Volatile var isTaskbarStashedInApp = false
 
