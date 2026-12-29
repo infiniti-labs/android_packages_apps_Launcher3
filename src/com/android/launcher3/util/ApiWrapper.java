@@ -116,7 +116,7 @@ public class ApiWrapper {
         if (Utilities.isFDroidEnabled(context)) {
             Intent intent = context.getPackageManager()
                     .getLaunchIntentForPackage(Utilities.FDROID_PACKAGE);
-            if (packageName == null || BuildConfig.APPLICATION_ID.equals(packageName)) {
+            if (packageName == null || context.getPackageName().equals(packageName)) {
                 return intent;
             }
             return intent.setData(Uri.parse("https://f-droid.org/packages/" + packageName));
@@ -128,7 +128,7 @@ public class ApiWrapper {
                         .appendQueryParameter("id", packageName)
                         .build())
                 .putExtra(Intent.EXTRA_REFERRER, new Uri.Builder().scheme("android-app")
-                        .authority(mContext.getPackageName()).build());
+                        .authority(context.getPackageName()).build());
     }
 
     /**
